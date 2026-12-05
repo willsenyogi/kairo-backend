@@ -2,8 +2,6 @@ package handler
 
 import (
 	"kairo-backend/internal/dto"
-	"kairo-backend/internal/enum"
-	"kairo-backend/internal/model"
 	"kairo-backend/internal/response"
 	"kairo-backend/internal/service"
 	"net/http"
@@ -57,14 +55,7 @@ func (h *AuthHandler) RegisterNewUser(c *gin.Context) {
 		return
 	}
 
-	user := model.User{
-		Name:     req.Name,
-		Email:    req.Email,
-		Password: req.Password,
-		Role:     enum.RoleBuyer,
-	}
-
-	if err := h.authService.RegisterNewUser(&user); err != nil {
+	if err := h.authService.RegisterNewUser(&req); err != nil {
 		c.JSON(http.StatusInternalServerError, response.Response{
 			Status:  http.StatusInternalServerError,
 			Method:  "POST",
@@ -79,7 +70,6 @@ func (h *AuthHandler) RegisterNewUser(c *gin.Context) {
 		Method:  "POST",
 		Success: true,
 		Message: "User Account Successfully Created",
-		Data:    user,
 	})
 }
 

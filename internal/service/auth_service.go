@@ -2,13 +2,14 @@ package service
 
 import (
 	"kairo-backend/internal/dto"
+	"kairo-backend/internal/enum"
 	"kairo-backend/internal/model"
 	"kairo-backend/internal/repository"
 )
 
 type AuthService interface {
 	GetAllUsers() ([]model.User, error)
-	RegisterNewUser(user *model.User) error
+	RegisterNewUser(req *dto.RegisterRequest) error
 	LoginValidateCreds(req *dto.LoginRequest) error
 }
 
@@ -33,8 +34,15 @@ func (s *authService) GetAllUsers() ([]model.User, error) {
 	return users, nil
 }
 
-func (s *authService) RegisterNewUser(user *model.User) error {
-	return s.authRepo.RegisterNewUser(user)
+func (s *authService) RegisterNewUser(req *dto.RegisterRequest) error {
+	user := model.User{
+		Name:     req.Name,
+		Email:    req.Email,
+		Password: req.Password,
+		Role:     enum.RoleBuyer,
+	}
+
+	return s.authRepo.RegisterNewUser(&user)
 }
 
 func (s *authService) LoginValidateCreds(req *dto.LoginRequest) error {
