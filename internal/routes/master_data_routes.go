@@ -6,7 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func MasterRoutes(r *gin.Engine, masterHandler *handler.MasterHandler) {
+func MasterRoutes(r *gin.Engine, masterHandler *handler.MasterHandler, masterCategory *handler.MasterCategoryHandler) {
 	master := r.Group("/master")
 
 	{
@@ -16,5 +16,7 @@ func MasterRoutes(r *gin.Engine, masterHandler *handler.MasterHandler) {
 		master.GET("/districts/:id/subdistricts", masterHandler.Subdistricts)
 		master.GET("/subdistricts/:id/postal-codes", masterHandler.PostalCodes)
 		master.GET("/postal-codes/:code", masterHandler.RegionsByPostalCode)
+
+		master.GET("/categories", masterCategory.GetAllCategories)
 	}
 }
