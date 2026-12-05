@@ -47,9 +47,14 @@ func main() {
 	productService := service.InitProductService(productRepo)
 	productHandler := handler.InitProductHandler(productService)
 
+	masterRepo := repository.InitMasterRepository(db)
+	masterService := service.InitMasterService(masterRepo)
+	masterHandler := handler.InitMasterHandler(masterService)
+
 	// Routes initialization
 	routes.AuthRoutes(r, authHandler)
 	routes.ProductRoutes(r, productHandler)
+	routes.MasterRoutes(r, masterHandler)
 
 	if err := r.Run(":" + appConfig.ServerPort); err != nil {
 		log.Fatal("Server failed to start: ", err)
