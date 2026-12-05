@@ -7,6 +7,7 @@ import (
 	"kairo-backend/internal/config"
 	"kairo-backend/internal/database"
 	"kairo-backend/internal/handler"
+	"kairo-backend/internal/middleware"
 	"kairo-backend/internal/model"
 	"kairo-backend/internal/repository"
 	"kairo-backend/internal/routes"
@@ -34,6 +35,7 @@ func main() {
 	}
 
 	r := gin.Default()
+	r.Use(middleware.SetupCORS(appConfig.CORSAllowedOrigins))
 
 	// Auth service + handler
 	authRepo := repository.InitAuthRepository(db)

@@ -4,14 +4,16 @@ import (
 	"log"
 	"os"
 	"strconv"
+	"strings"
 
 	"github.com/joho/godotenv"
 )
 
 type AppConfig struct {
-	AppEnv      string
-	ServerPort  string
-	AutoMigrate bool
+	AppEnv             string
+	ServerPort         string
+	AutoMigrate        bool
+	CORSAllowedOrigins []string
 }
 
 func LoadAppConfig() *AppConfig {
@@ -20,9 +22,10 @@ func LoadAppConfig() *AppConfig {
 	}
 
 	return &AppConfig{
-		AppEnv:      getEnv("APP_ENV", "development"),
-		ServerPort:  getEnv("APP_PORT", "8080"),
-		AutoMigrate: getEnvAsBool("AUTOMIGRATE", false),
+		AppEnv:             getEnv("APP_ENV", "development"),
+		ServerPort:         getEnv("APP_PORT", "8080"),
+		AutoMigrate:        getEnvAsBool("AUTOMIGRATE", false),
+		CORSAllowedOrigins: getEnvAsSlice("CORS_ALLOWED_ORIGINS", []string{}),
 	}
 }
 
@@ -47,4 +50,23 @@ func getEnvAsBool(key string, fallback bool) bool {
 	}
 
 	return parsed
+}
+
+func getEnvAsSlice(key string, fallback []string) []string {
+	value, exists := os.LookupEnv(key)
+	if !exists || strings.TrimSpace(value) == "" {
+		return fallback
+	}
+
+	var result []string
+
+	for _, item := range strings.Split(value, ",") {
+		item = strings.TrimSpace(item)
+
+		if item != "" {
+			result = append(result, item)
+		}
+	}
+
+	return result
 }
